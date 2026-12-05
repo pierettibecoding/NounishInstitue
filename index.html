@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Nounish Institute — Digital Index</title>
+  <meta name="description" content="Independent research, public domain stewardship, and long-horizon inquiry." />
+
+  <!-- Editorial Serif + Archival Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink-primary: #1a2124;
+      --ink-secondary: #394449;
+      --bone: #e8e6df;
+      --copper: #4a6b61;
+      --amber: #d99b52;
+      --rule-dark: rgba(26, 33, 36, 0.22);
+      --rule-light: rgba(232, 230, 223, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: #13181a;
+      color: var(--ink-primary);
+      font-family: 'Newsreader', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-bleed Hero Container */
+    .institute-frame {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.5rem, 4vw, 3.25rem);
+      padding-top: clamp(1rem, 3vw, 2.5rem);
+      overflow: hidden;
+    }
+
+    /* Background Image Layer */
+    .valley-plate {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      z-index: 0;
+      filter: contrast(1.02) saturate(0.95);
+    }
+
+    /* Subtle edge vignettes so both sky text & foreground footer stay legible */
+    .atmosphere-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(214, 220, 224, 0.35) 0%,
+          rgba(214, 220, 224, 0.0) 38%,
+          rgba(16, 20, 22, 0.15) 72%,
+          rgba(14, 18, 20, 0.82) 100%
+        );
+    }
+
+    /* Upper Sky Typography Block */
+    .masthead {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      padding-top: clamp(0.5rem, 2vh, 1.5rem);
+    }
+
+    .catalog-code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .noggles-mark {
+      width: 34px;
+      height: auto;
+      display: inline-block;
+      vertical-align: middle;
+      color: var(--ink-primary);
+      opacity: 0.88;
+    }
+
+    h1 {
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      max-width: 48ch;
+      margin: 0 auto;
+    }
+
+    /* Bottom Archival Colophon & Dispatches */
+    .colophon {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      color: var(--bone);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+    }
+
+    .status-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      color: var(--bone);
+    }
+
+    .amber-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+    }
+
+    .location-note {
+      color: rgba(232, 230, 223, 0.68);
+      font-size: 0.7rem;
+    }
+
+    .dispatch-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .dispatch-links a {
+      color: var(--bone);
+      text-decoration: none;
+      text-transform: uppercase;
+      padding-bottom: 2px;
+      border-bottom: 1px solid rgba(232, 230, 223, 0.35);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .dispatch-links a:hover {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+    }
+
+    @media (max-width: 640px) {
+      .masthead {
+        padding-top: 1rem;
+      }
+      .colophon {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="institute-frame">
+    <!-- EDIT HERE: Replace 'valley.webp' with your saved image filename -->
+    <img
+      src="NounishInstituteValleyShot.webp"
+      alt="The Nounish Institute nestled in a misty limestone valley at dawn"
+      class="valley-plate"
+    />
+    <div class="atmosphere-veil" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="catalog-code">
+        <span>EST. 2015</span>
+        <span>&bull;</span>
+        <!-- Minimalist Pixel Noggles Emblem -->
+        <svg class="noggles-mark" viewBox="0 0 160 60" fill="currentColor" aria-label="Noggles Emblem">
+          <!-- Left Frame -->
+          <path d="M30 10h40v40H30V10zm10 10v20h10V20H40zm10 0v20h10V20H50z" fill-rule="evenodd"/>
+          <!-- Bridge -->
+          <rect x="70" y="20" width="20" height="10"/>
+          <!-- Right Frame -->
+          <path d="M90 10h40v40H90V10zm10 10v20h10V20h-10zm10 0v20h10V20h-10z" fill-rule="evenodd"/>
+          <!-- Temple Arm -->
+          <rect x="10" y="20" width="20" height="10"/>
+          <rect x="10" y="30" width="10" height="10"/>
+        </svg>
+        <span>ARCHIVE INDEX 00</span>
+      </div>
+
+      <h1>The Nounish Institute</h1>
+
+      <p class="subtitle">
+        Field research, public-domain stewardship, and quiet inquiry.
+      </p>
+    </header>
+
+    <footer class="colophon">
+      <div class="status-block">
+        <div class="status-indicator">
+          <span class="amber-dot" aria-hidden="true"></span>
+          <span>Public Web Portal — In Preparation</span>
+        </div>
+        <!-- EDIT HERE: Customize the fictional valley coordinates or division name -->
+        <div class="location-note">
+          Silent Valley Campus &bull; 38°24&prime;N 79°18&prime;W &bull;
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
